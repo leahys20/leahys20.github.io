@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <input type="text"  id="inputElement">
+        <button id="buttonElement">Create Paragraph</button>
+    </div>
+
+    <main id="containerElement"></main>
+</body>
+</html>
+
+
+<script>
+let inputElement = document.getElementById("inputElement");
+let buttonElement = document.getElementById("buttonElement");
+let containerElement = document.getElementById("containerElement");
+
+function countparagraphs(){
+    let count=Number(inputElement.value);
+    for(let i=0; i<count;i++){
+    let newParagraph = document.createElement('p');
+    newParagraph.innerHTML = i;
+    newParagraph.style.padding= '15px';
+    newParagraph.style.fontSize= '30px';
+
+    if(i%2 == 0){
+        newParagraph.style.backgroundColor= "Red";
+    }else{
+        newParagraph.style.backgroundColor= "Blue"
+    }
+    containerElement.appendChild(newParagraph);
+
+}
+}
+
+function showparwithenter(e){
+    if(e.key=="Enter"){
+        countparagraphs()
+    }
+}
+
+buttonElement.addEventListener("click",countparagraphs);
+inputElement.addEventListener("keydown",showparwithenter);
+
+
+
+
+
+</script>
